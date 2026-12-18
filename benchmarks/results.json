@@ -1,0 +1,101 @@
+[
+  {
+    "seed": 42,
+    "workload": 10,
+    "strategy": "empty_return",
+    "contribution": 0,
+    "runtime_ms": 0,
+    "solver_status": "not_run"
+  },
+  {
+    "seed": 42,
+    "workload": 10,
+    "strategy": "first_feasible",
+    "contribution": 5353.97,
+    "runtime_ms": 0,
+    "solver_status": "heuristic"
+  },
+  {
+    "seed": 42,
+    "workload": 10,
+    "strategy": "greedy_profitability",
+    "contribution": 15043.84,
+    "runtime_ms": 0,
+    "solver_status": "heuristic"
+  },
+  {
+    "seed": 42,
+    "workload": 10,
+    "strategy": "proposed_cp_sat",
+    "contribution": 13838.6,
+    "runtime_ms": 95.071,
+    "solver_status": "optimal",
+    "optimality": "ortools_proven"
+  },
+  {
+    "seed": 42,
+    "workload": 25,
+    "strategy": "empty_return",
+    "contribution": 0,
+    "runtime_ms": 0,
+    "solver_status": "not_run"
+  },
+  {
+    "seed": 42,
+    "workload": 25,
+    "strategy": "first_feasible",
+    "contribution": 6832.56,
+    "runtime_ms": 0,
+    "solver_status": "heuristic"
+  },
+  {
+    "seed": 42,
+    "workload": 25,
+    "strategy": "greedy_profitability",
+    "contribution": 20354.93,
+    "runtime_ms": 0,
+    "solver_status": "heuristic"
+  },
+  {
+    "seed": 42,
+    "workload": 25,
+    "strategy": "proposed_cp_sat",
+    "contribution": 21835.95,
+    "runtime_ms": 63.498,
+    "solver_status": "optimal",
+    "optimality": "ortools_proven"
+  },
+  {
+    "seed": 42,
+    "workload": 50,
+    "strategy": "empty_return",
+    "contribution": 0,
+    "runtime_ms": 0,
+    "solver_status": "not_run"
+  },
+  {
+    "seed": 42,
+    "workload": 50,
+    "strategy": "first_feasible",
+    "contribution": 4348.84,
+    "runtime_ms": 0,
+    "solver_status": "heuristic"
+  },
+  {
+    "seed": 42,
+    "workload": 50,
+    "strategy": "greedy_profitability",
+    "contribution": 34559.47,
+    "runtime_ms": 0,
+    "solver_status": "heuristic"
+  },
+  {
+    "seed": 42,
+    "workload": 50,
+    "strategy": "proposed_cp_sat",
+    "contribution": 25700.58,
+    "runtime_ms": 62.434,
+    "solver_status": "optimal",
+    "optimality": "ortools_proven"
+  }
+]

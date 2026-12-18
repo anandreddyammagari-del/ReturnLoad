@@ -1,0 +1,25 @@
+# Production override: disables demo accounts, enforces clean edge proxy (no direct backend port),
+# and configures restart policies. Run with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production up -d --build --wait
+services:
+  db:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped
+  osrm:
+    restart: unless-stopped
+  backend:
+    restart: unless-stopped
+    ports: []
+    environment:
+      APP_ENV: production
+      ENABLE_DEMO_DATA: "false"
+      AUTO_CREATE_SCHEMA: "false"
+  frontend:
+    restart: unless-stopped
+    build:
+      context: ./frontend
+      args:
+        VITE_DEMO: "false"
+        VITE_API_URL: ""
+    ports: ["80:80"]

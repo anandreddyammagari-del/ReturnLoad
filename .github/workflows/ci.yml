@@ -1,0 +1,67 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pytest -q
+        working-directory: backend
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: returnload
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: rl_validation
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U returnload -d rl_validation"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql+psycopg://returnload:ci_only@localhost/rl_validation
+      AUTO_CREATE_SCHEMA: 'false'
+      ENABLE_DEMO_DATA: 'true'
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt -c runtime-linux.lock coverage
+      - run: alembic upgrade head
+      - run: python -m coverage run --source=app -m pytest -q
+      - run: python -m coverage report -m
+  frontend:
+    env:
+      E2E_DISPOSABLE: "true"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r ../backend/requirements.txt
+        working-directory: frontend
+      - run: python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/returnload-api.log 2>&1 &
+        working-directory: backend
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npm run test
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run dev -- --host 127.0.0.1 > /tmp/returnload-ui.log 2>&1 &
+        working-directory: frontend
+      - run: npm run e2e
+        working-directory: frontend

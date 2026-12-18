@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+frontend/dist/
+*.db
+.env
+datasets/synthetic/*.csv
+storage/
+.ruff_cache/
+.coverage
+frontend/test-results/
+frontend/playwright-report/
+*.dump
+/ReturnLoad-2026-12-15.zip

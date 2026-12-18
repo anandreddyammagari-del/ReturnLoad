@@ -1,0 +1,32 @@
+{
+  "version": "daily-v2-5bc2fcf2cb62",
+  "start": "2024-01-10",
+  "end": "2025-12-30",
+  "test_from": "2025-08-08",
+  "train_rows": 7488,
+  "test_rows": 1885,
+  "unknown_city_rows": 0,
+  "synthetic": true,
+  "dataset": "shipments.csv",
+  "rows": 500,
+  "features": [
+    "city",
+    "day_index",
+    "month",
+    "day_of_week"
+  ],
+  "metrics": {
+    "historical_average": {
+      "mae": 0.1008581015212315,
+      "rmse": 0.22648884485372311
+    },
+    "random_forest": {
+      "mae": 0.12455702917771884,
+      "rmse": 0.2640778962323704
+    },
+    "xgboost": {
+      "mae": 0.11180073022842407,
+      "rmse": 0.23208971089846686
+    }
+  }
+}
